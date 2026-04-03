@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>{% block title %}{% endblock title %}</title>
+
+  <!-- CSS -->
+  <link href="static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="static/assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header">
+  <div class="container">
+    <nav>
+      <ul class="nav-menu">
+        <li class="{% block home %}{% endblock home %}"><a href="/">Home</a></li>
+        <li><a href="/register">Farmer Register</a></li>
+        <li><a href="/addfarming">Add Farming</a></li>
+        <li><a href="/farmerdetails">Farmer Details</a></li>
+        <li><a href="/agroproducts">Agro Products</a></li>
+        <li><a href="/triggers">Records</a></li>
+        <li><a>Hello! {{current_user.username}}</a></li>
+
+        {% if current_user.is_authenticated %}
+        <li><a href="/logout">Logout</a></li>
+        {% else %}
+        <li><a href="/signup">Signin</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== SLIDESHOW ===== -->
+<section id="intro">
+  <div class="overlay">
+    <h1>FARM MANAGEMENT SYSTEM</h1>
+    <a href="/agroproducts" class="btn">View Products</a>
+  </div>
+</section>
+
+<!-- ===== BODY ===== -->
+{% block body %}{% endblock body %}
+
+</body>
+</html>
